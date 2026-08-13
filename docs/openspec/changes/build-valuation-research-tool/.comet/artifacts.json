@@ -1,0 +1,8 @@
+{
+  "openspec_proposal": "docs/openspec/changes/build-valuation-research-tool/proposal.md",
+  "openspec_design": "docs/openspec/changes/build-valuation-research-tool/design.md",
+  "openspec_tasks": "docs/openspec/changes/build-valuation-research-tool/tasks.md",
+  "openspec_delta_spec": "docs/openspec/changes/build-valuation-research-tool/specs/instrument-search/spec.md",
+  "handoff_context": "docs/openspec/changes/build-valuation-research-tool/.comet/handoff/design-context.json",
+  "handoff_markdown": "docs/openspec/changes/build-valuation-research-tool/.comet/handoff/design-context.md"
+}

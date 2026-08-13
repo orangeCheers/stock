@@ -1,0 +1,17 @@
+{
+  "change": "build-valuation-research-tool",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "794341f78dc213f7251922436663b6b588d7a3ab831c4a40a07c25aee343ee28",
+  "files": [
+    { "path": "docs/openspec/changes/build-valuation-research-tool/proposal.md", "sha256": "897576d5da9c23b6530722fb897ff6d1930c094903dbf88ce064051cf692866c" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/design.md", "sha256": "7dbae08397291c3d274bcc494fbc387426ea40df3eceb4a94c5700dc19a3edda" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/tasks.md", "sha256": "eb3232b1a6fb7bc41d22adc41faa954307ba960592871c50cd4d056885469c25" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/specs/instrument-search/spec.md", "sha256": "94148d327cd6d555d28d6f7d0160989272d4d52f0bb64b7492ab464b1fe3b43c" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/specs/market-data-ingestion/spec.md", "sha256": "7749ee79686837240960f5f1db286483b87d378bd2957ab6883a83316858f13b" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/specs/valuation-analysis/spec.md", "sha256": "e7cb6dc76724ef0e7d323d5a6885e94e5006f747d4300ca96449f04885a66500" },
+    { "path": "docs/openspec/changes/build-valuation-research-tool/specs/valuation-charting/spec.md", "sha256": "0c19a6a536cb8299130b0d3d2093bc8356623ad85ba87f3e15ffbc19b242359d" }
+  ]
+}
