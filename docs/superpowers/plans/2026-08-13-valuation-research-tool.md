@@ -1,7 +1,7 @@
 ---
 change: build-valuation-research-tool
 design-doc: docs/superpowers/specs/2026-08-13-valuation-research-tool-design.md
-base-ref: 95db7c6817a41e51257f6350056d67bfd3a68bea
+base-ref: b0a0974311682fa6ee17649ecad601915403225f
 language: zh-CN
 ---
 
