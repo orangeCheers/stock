@@ -83,7 +83,7 @@ language: zh-CN
 - Produces Python 枚举 `InstrumentType`、`Metric`、`Availability`、`ErrorCode`，和 DTO `InstrumentDto`、`ObservationDto`、`CoverageDto`、`SourceMetaDto`、`AnalysisResponseDto`。
 - Produces TypeScript 中同名的字符串联合类型和 `AnalysisResponse`；API JSON 字段为 camelCase，日期与时间均为 ISO-8601 字符串。
 
-- [ ] **Step 1: 写出后端契约的失败测试**
+- [x] **Step 1: 写出后端契约的失败测试**
 
 ```python
 # backend/tests/test_contracts.py
@@ -100,13 +100,13 @@ def test_analysis_response_requires_standard_status_metadata() -> None:
     assert ErrorCode.INSUFFICIENT_DATA.value == "insufficient_data"
 ```
 
-- [ ] **Step 2: 运行失败测试，确认契约尚不存在**
+- [x] **Step 2: 运行失败测试，确认契约尚不存在**
 
 Run: `python -m pytest backend/tests/test_contracts.py -q`
 
 Expected: FAIL，提示 `ModuleNotFoundError: No module named 'app'`。
 
-- [ ] **Step 3: 创建后端依赖、配置和最小 DTO 实现**
+- [x] **Step 3: 创建后端依赖、配置和最小 DTO 实现**
 
 ```python
 # backend/app/contracts.py
@@ -129,7 +129,7 @@ class AnalysisResponseDto(BaseModel):
 
 `pyproject.toml` 固定 `fastapi`、`uvicorn[standard]`、`pydantic`、`sqlalchemy`、`alembic`、`akshare`、`httpx`、`pytest`；配置模块从 `VALUATION_DB_PATH`（默认 `backend/data/valuation.db`）生成 SQLite URL。`main.py` 创建带 `/api/health` 的 `FastAPI` 实例，健康响应为 `{"status": "ok"}`。
 
-- [ ] **Step 4: 创建 Vite TypeScript 骨架和镜像 DTO 类型**
+- [x] **Step 4: 创建 Vite TypeScript 骨架和镜像 DTO 类型**
 
 ```ts
 // frontend/src/api/types.ts
@@ -140,13 +140,13 @@ export type ErrorCode = "source_unavailable" | "rate_limited" | "parse_failed" |
 export interface AnalysisResponse { availability: Availability; lastSuccessfulAt: string | null; source: SourceMeta; coverage: Coverage; reason?: ErrorCode; series: ChartPoint[]; statistics: Partial<Record<Metric, Statistic>>; }
 ```
 
-- [ ] **Step 5: 运行后端和前端类型测试**
+- [x] **Step 5: 运行后端和前端类型测试**
 
 Run: `python -m pytest backend/tests/test_contracts.py -q; npm --prefix frontend run test -- --run src/api/types.test.ts`
 
 Expected: 两项 PASS；前端测试断言 `Availability`、`Metric` 和 `ErrorCode` 的固定字面量可被构造。
 
-- [ ] **Step 6: 提交工程骨架**
+- [x] **Step 6: 提交工程骨架**
 
 ```bash
 git add backend frontend
@@ -172,7 +172,7 @@ git commit -m "feat: scaffold valuation tool contracts"
 - Produces `ObservationRepository.replace_source_series(session, instrument_id, source, observations, snapshot)`，在单事务内保存快照、按来源替换观测并更新状态。
 - Produces `RefreshStateRepository.get(instrument_id, source)` 和 `PreferenceRepository.get(key)` / `put(key, value)`。
 
-- [ ] **Step 1: 写出 SQLite 约束和失败回滚的测试**
+- [x] **Step 1: 写出 SQLite 约束和失败回滚的测试**
 
 ```python
 def test_duplicate_observation_is_rejected(session) -> None:
@@ -186,13 +186,13 @@ def test_failed_refresh_keeps_last_successful_observations(session) -> None:
     assert repo.list_range(session, instrument.id, Metric.PE, date(2024, 1, 1), date(2024, 1, 31)) == before
 ```
 
-- [ ] **Step 2: 运行仓储测试，确认模型尚不存在**
+- [x] **Step 2: 运行仓储测试，确认模型尚不存在**
 
 Run: `python -m pytest backend/tests/test_repositories.py -q`
 
 Expected: FAIL，提示迁移、模型或仓储模块不存在。
 
-- [ ] **Step 3: 编写 Alembic 首个迁移和 SQLAlchemy 模型**
+- [x] **Step 3: 编写 Alembic 首个迁移和 SQLAlchemy 模型**
 
 ```python
 # backend/app/db/models.py
@@ -209,7 +209,7 @@ class SeriesObservation(Base):
 
 迁移创建 `instruments`、`source_snapshots`、`series_observations`、`refresh_states`、`preferences` 及索引；`source_snapshots` 包含 `payload`、`checksum`、`fetched_at`，`refresh_states` 具有成功与尝试时间、状态和 `error_code`。
 
-- [ ] **Step 4: 实现聚焦的仓储和事务边界**
+- [x] **Step 4: 实现聚焦的仓储和事务边界**
 
 ```python
 def replace_source_series(self, session: Session, instrument_id: str, source: str, observations: list[NormalizedObservation], snapshot: SourceSnapshotInput) -> None:
@@ -222,13 +222,13 @@ def replace_source_series(self, session: Session, instrument_id: str, source: st
 
 失败路径只调用 `record_failure` 更新 `last_attempt_at`、`status` 和 `error_code`，不得调用删除方法。
 
-- [ ] **Step 5: 运行迁移和仓储测试**
+- [x] **Step 5: 运行迁移和仓储测试**
 
 Run: `alembic -c backend/alembic.ini upgrade head; python -m pytest backend/tests/test_repositories.py -q`
 
 Expected: PASS；断言唯一约束生效、成功写入具有快照和观测、失败刷新保留旧观测。
 
-- [ ] **Step 6: 提交存储层**
+- [x] **Step 6: 提交存储层**
 
 ```bash
 git add backend/alembic.ini backend/alembic backend/app/db backend/app/repositories backend/tests/test_repositories.py
