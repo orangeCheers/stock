@@ -16,6 +16,7 @@ class SourceSnapshotInput:
     payload: str
     checksum: str
     fetched_at: datetime
+    source_identifier: str | None = None
 
 
 class ObservationRepository:
@@ -76,6 +77,7 @@ class ObservationRepository:
                 SourceSnapshot(
                     instrument_id=instrument_id,
                     source=source,
+                    source_identifier=snapshot.source_identifier,
                     payload=snapshot.payload,
                     checksum=snapshot.checksum,
                     fetched_at=snapshot.fetched_at,
@@ -95,6 +97,7 @@ class ObservationRepository:
                     value=observation.value,
                     source=source,
                     frequency=observation.frequency,
+                    scope=observation.scope,
                 )
                 for observation in observations
             )

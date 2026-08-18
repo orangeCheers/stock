@@ -31,6 +31,7 @@ class Instrument(Base):
     code: Mapped[str] = mapped_column(String(32), unique=True, index=True, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     instrument_type: Mapped[str] = mapped_column("type", String(16), nullable=False)
+    pinyin_key: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
 
 
 class SourceSnapshot(Base):
@@ -39,6 +40,7 @@ class SourceSnapshot(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     instrument_id: Mapped[str] = mapped_column(ForeignKey("instruments.id"), index=True)
     source: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    source_identifier: Mapped[str | None] = mapped_column(String(128), nullable=True)
     payload: Mapped[str] = mapped_column(Text, nullable=False)
     checksum: Mapped[str] = mapped_column(String(128), nullable=False)
     fetched_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False, index=True)
@@ -62,6 +64,7 @@ class SeriesObservation(Base):
     value: Mapped[float] = mapped_column(Float, nullable=False)
     source: Mapped[str] = mapped_column(String(64), primary_key=True)
     frequency: Mapped[str] = mapped_column(String(16), nullable=False)
+    scope: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
 
 class RefreshState(Base):

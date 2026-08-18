@@ -99,6 +99,24 @@ def test_successful_refresh_replaces_only_its_source_series(
     assert refresh_state.status == Availability.FRESH.value
 
 
+def test_refresh_persists_observation_scope_and_source_identifier(session: Session, instrument) -> None:
+    repository = ObservationRepository()
+    repository.replace_source_series(
+        session,
+        instrument.id,
+        "akshare",
+        [NormalizedObservation(Metric.PE, date(2024, 1, 2), 12.5, "daily", "tracking_index")],
+        SourceSnapshotInput(
+            payload="{}", checksum="scope", fetched_at=datetime(2024, 1, 2, tzinfo=timezone.utc), source_identifier="index_value"
+        ),
+    )
+
+    observation = repository.list_range(session, instrument.id, Metric.PE, date(2024, 1, 1), date(2024, 1, 3))[0]
+    snapshot = session.scalar(select(SourceSnapshot).where(SourceSnapshot.instrument_id == instrument.id))
+    assert observation.scope == "tracking_index"
+    assert snapshot.source_identifier == "index_value"
+
+
 def test_failed_refresh_keeps_last_successful_observations(
     session: Session, instrument
 ) -> None:
