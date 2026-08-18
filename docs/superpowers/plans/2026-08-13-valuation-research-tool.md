@@ -301,7 +301,7 @@ Run: `python -m pytest backend/tests/test_akshare_provider.py -q`
 
 Expected: PASS；验证代码/名称/拼音检索、日期转换、三类标的、估值口径和五类错误分类。
 
-- [ ] **Step 6: 提交数据源边界**
+- [x] **Step 6: 提交数据源边界**
 
 ```bash
 git add backend/app/providers backend/tests/fixtures/akshare backend/tests/test_akshare_provider.py
