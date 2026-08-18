@@ -7,15 +7,8 @@ from sqlalchemy.orm import Session
 from app.contracts import Metric
 from app.db.base import session_transaction
 from app.db.models import SeriesObservation, SourceSnapshot
+from app.providers.base import NormalizedObservation
 from app.repositories.refresh_states import RefreshStateRepository
-
-
-@dataclass(frozen=True)
-class NormalizedObservation:
-    metric: Metric
-    observed_on: date
-    value: float
-    frequency: str
 
 
 @dataclass(frozen=True)

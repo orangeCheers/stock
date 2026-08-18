@@ -250,7 +250,7 @@ git commit -m "feat: add SQLite market data cache"
 - Produces `MarketDataProvider.search(query) -> list[ProviderInstrument]`，`fetch(instrument) -> ProviderFetchResult`；结果含目录、价格、净值、估值、基本面、`source_meta`、`raw_payload`。
 - `AkShareProvider` 将上游异常转换为 `ProviderFailure(code: ErrorCode)`。
 
-- [ ] **Step 1: 使用录制夹具为三种标的写失败测试**
+- [x] **Step 1: 使用录制夹具为三种标的写失败测试**
 
 ```python
 def test_stock_negative_earnings_pe_is_marked_inapplicable() -> None:
@@ -263,13 +263,13 @@ def test_etf_tracking_index_valuation_preserves_scope() -> None:
     assert result.valuation_scopes[Metric.PE] == "tracking_index"
 ```
 
-- [ ] **Step 2: 运行适配器测试，确认契约未实现**
+- [x] **Step 2: 运行适配器测试，确认契约未实现**
 
 Run: `python -m pytest backend/tests/test_akshare_provider.py -q`
 
 Expected: FAIL，提示 `app.providers` 或 `AkShareProvider` 不存在。
 
-- [ ] **Step 3: 定义不泄漏 DataFrame 的提供者抽象**
+- [x] **Step 3: 定义不泄漏 DataFrame 的提供者抽象**
 
 ```python
 class MarketDataProvider(Protocol):
@@ -282,7 +282,7 @@ class NormalizedObservation:
     metric: Metric; observed_on: date; value: float; frequency: str; scope: str | None = None
 ```
 
-- [ ] **Step 4: 实现 AkShare 客户端封装、字段映射与错误分类**
+- [x] **Step 4: 实现 AkShare 客户端封装、字段映射与错误分类**
 
 ```python
 def _map_exception(error: Exception) -> ProviderFailure:
@@ -295,7 +295,7 @@ def _map_exception(error: Exception) -> ProviderFailure:
 
 每个映射器显式解析日期、过滤 `math.isfinite(value)` 以外的数据、写入 `daily` 频率和来源函数标识。ETF 若只有跟踪指数估值，在每点 `scope="tracking_index"`；不能映射为基金估值。
 
-- [ ] **Step 5: 运行适配器夹具测试**
+- [x] **Step 5: 运行适配器夹具测试**
 
 Run: `python -m pytest backend/tests/test_akshare_provider.py -q`
 
